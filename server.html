@@ -212,7 +212,13 @@
      unbreakable line inside a <pre> made the COLUMN wider than the screen and
      the whole page scrolled sideways — the pre's own overflow-x never got a
      chance to do its job. */
-  .grid2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px}
+  /* align-items:start, because a grid row's default is `stretch`: every panel
+     in a row was forced to the height of the TALLEST one, so a three-line
+     panel next to a code block grew a slab of empty space under its text and
+     the two cards looked mismatched. Each panel keeps its own height now and
+     the row's cards top-align. */
+  .grid2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px;
+    align-items:start}
   @media (max-width:720px){.grid2{grid-template-columns:minmax(0,1fr)}}
   .subhead{font-size:13px; color:var(--muted); margin:0 0 10px; font-weight:600}
 
