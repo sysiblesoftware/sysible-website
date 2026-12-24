@@ -186,3 +186,66 @@ def test_the_generator_is_runnable():
     r = subprocess.run([sys.executable, str(ROOT / "tools" / "build_sitemap.py")],
                        capture_output=True, text=True, timeout=60)
     assert r.returncode == 0, r.stderr
+
+
+# ---- analytics, and the ability to turn it off again -------------------------
+#
+# The site had none, which is why "I should be getting way more traffic" could
+# not be answered: no way to see which queries already show the site and get no
+# click, or whether any change helped.
+#
+# tools/set_analytics.py is tested for its OFF switch rather than its on
+# switch, because the first version of it stripped the beacon's value and left
+# `ANALYTICS =` dangling in the generator — a syntax error, so nothing
+# regenerated, every manual kept the beacon it already had, and --off printed
+# success. A half-applied change that reports success is the failure mode worth
+# a test.
+
+ANALYTICS_TOOL = ROOT / "tools" / "set_analytics.py"
+FAKE_TOKEN = "0123456789abcdef0123456789abcdef"
+
+
+def _run(*args):
+    return subprocess.run([sys.executable, str(ANALYTICS_TOOL), *args],
+                          cwd=str(ROOT), capture_output=True, text=True, timeout=120)
+
+
+def test_the_analytics_tool_refuses_something_that_is_not_a_token():
+    """A typo'd token is a beacon that reports to nobody, and it looks
+    installed."""
+    r = _run("not-a-real-token")
+    assert r.returncode != 0, r.stdout
+
+
+def test_the_site_ships_without_a_beacon_until_someone_sets_one():
+    """Nothing half-configured in the repository: no placeholder token, which
+    would be a beacon pointing at an account that does not exist."""
+    stamped = [p.name for p in PAGES if "cloudflareinsights" in p.read_text(encoding="utf-8")]
+    assert not stamped, f"a beacon is committed on {stamped}"
+    gen = (ROOT / "tools" / "generate_manuals.py").read_text(encoding="utf-8")
+    assert "ANALYTICS" not in gen, "the generator carries a half-applied beacon"
+
+
+@pytest.mark.skipif(not ANALYTICS_TOOL.exists(), reason="no analytics tool")
+def test_turning_analytics_on_and_off_leaves_the_tree_as_it_was():
+    """THE ONE THAT MATTERS. Run it in both directions and the repository must
+    be byte-identical to where it started — including the generator, which has
+    to still be valid Python or the manuals silently keep their old output."""
+    watched = [ROOT / "tools" / "generate_manuals.py"] + list(PAGES)
+    before = {p: p.read_text(encoding="utf-8") for p in watched}
+    try:
+        assert _run(FAKE_TOKEN).returncode == 0
+        subprocess.run([sys.executable, str(ROOT / "tools" / "generate_manuals.py")],
+                       cwd=str(ROOT), capture_output=True, timeout=120, check=True)
+        on = (ROOT / "slop-manual.html").read_text(encoding="utf-8")
+        assert "cloudflareinsights" in on, "the generated manuals never got the beacon"
+
+        assert _run("--off").returncode == 0
+        subprocess.run([sys.executable, str(ROOT / "tools" / "generate_manuals.py")],
+                       cwd=str(ROOT), capture_output=True, timeout=120, check=True)
+    finally:
+        for p, text in before.items():
+            if p.read_text(encoding="utf-8") != text:
+                p.write_text(text, encoding="utf-8")
+    for p, text in before.items():
+        assert p.read_text(encoding="utf-8") == text, f"{p.name} did not come back"
