@@ -40,6 +40,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+SITE = "https://sysible.com"
+
+
+def _share_line(meta: dict, title: str) -> str:
+    """The sentence a person reads in a link preview.
+
+    Not the description, which is written at 150 characters for a result
+    page and reads as a list when it lands in a chat window. First sentence,
+    trimmed on a word boundary.
+    """
+    desc = (meta.get("description") or title).strip()
+    first = desc.split(". ")[0].rstrip(".")
+    if len(first) > 150:
+        first = first[:147].rsplit(" ", 1)[0] + "\u2026"
+    return first
+
+
 def _icon_stamp(name):
     """First 8 hex of the icon's sha256 — the same stamp tools/stamp_icons.py
     writes into the hand-written pages, computed the same way so the two kinds
@@ -345,6 +362,31 @@ def build(path: Path) -> Path:
         f'<link rel="apple-touch-icon" href="/apple-touch-icon.png?v={_icon_stamp("apple-touch-icon.png")}">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<meta name="description" content="{html.escape(meta.get("description", title))}">'
+        # WHICH URL THIS IS, and what it looks like when somebody shares it.
+        #
+        # The manuals had neither, and they are the pages that most needed
+        # both. Cloudflare Pages serves each of them at /x-manual AND
+        # /x-manual.html, so with no canonical that is two URLs competing for
+        # one page; the .html form is declared because it is the one every
+        # link in the site uses. And these are the long-tail documentation --
+        # the pages answering what people actually search for -- so a link to
+        # one dropped in a chat or a forum rendering as a bare URL is a real
+        # channel wasted.
+        #
+        # Generated HERE rather than edited into the output: the output is
+        # regenerated from manuals/*.md, and test_manuals_render.py compares
+        # the two, so a hand-edited page is both overwritten and caught.
+        f'<link rel="canonical" href="{SITE}/{product}-manual.html">'
+        '<meta property="og:type" content="article">'
+        '<meta property="og:site_name" content="Sysible">'
+        f'<meta property="og:title" content="{html.escape(title)} — {html.escape(sub)}">'
+        f'<meta property="og:description" content="{html.escape(_share_line(meta, title))}">'
+        f'<meta property="og:url" content="{SITE}/{product}-manual.html">'
+        f'<meta property="og:image" content="{SITE}/social-card.png">'
+        '<meta name="twitter:card" content="summary_large_image">'
+        f'<meta name="twitter:title" content="{html.escape(title)}">'
+        f'<meta name="twitter:description" content="{html.escape(_share_line(meta, title))}">'
+        f'<meta name="twitter:image" content="{SITE}/social-card.png">'
         f"<style>{CSS}</style></head><body>"
         f'<div class="cover"><span class="cover-mark">{MARK}</span>'
         f'<h1>{html.escape(title)}</h1><div class="sub">{html.escape(sub)}</div>'

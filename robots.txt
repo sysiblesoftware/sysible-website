@@ -1,0 +1,11 @@
+# https://sysible.com/robots.txt
+#
+# Everything here is public product and documentation; there is nothing to
+# hold back from a crawler. The one thing this file has to do is name the
+# sitemap, because until it did, nothing told a search engine which URLs
+# exist — the manuals in particular are linked only from inside the site.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://sysible.com/sitemap.xml
