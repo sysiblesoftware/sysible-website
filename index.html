@@ -325,12 +325,14 @@
 <div class="hero">
   <canvas id="mesh" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="eyebrow">Debian-stable base · amd64 &amp; arm64 · Open source</div>
-    <h1>The Linux toolchain,<br><span class="grad">already installed.</span></h1>
-    <p class="lede">Two Debian-stable ISOs — a workstation and a headless server — that boot with Docker,
-      Kubernetes, OpenTofu, Ansible, the cloud CLIs and the observability set already in place, plus
-      Sysible Controller to run the fleet from one console. No subscription, no licence server, no
-      entitlement portal.</p>
+    <div class="eyebrow">Self-hosted · open source · no subscription</div>
+    <h1>Run your Linux fleet<br><span class="grad">from one console.</span></h1>
+    <p class="lede">Sysible builds self-hosted software for the people who run Linux: a console that
+      manages a whole fleet over an agent or plain SSH, a platform for authoring and running Ansible
+      and Terraform, and one sign-in in front of all of it. No playbooks to write, no control repo, no
+      master/minion cluster. And because that software has to run somewhere, two Debian-stable images
+      with the whole toolchain already installed. No subscription, no licence server, no entitlement
+      portal.</p>
     <!-- ONE neutral button into the product list, not a row of per-product ones.
          Two things were wrong with a row. It ranked: Workstation was the green
          primary and the rest were white ghosts, which said Workstation matters
@@ -341,11 +343,8 @@
          #download is the anchor at the top of the run of installable images, so
          this lands on the list itself rather than on one product in it. -->
     <div class="cta">
-      <a class="btn primary" href="#download">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 13h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Download an ISO
-      </a>
-      <a class="btn ghost" href="#why">What you actually get</a>
+      <a class="btn primary" href="#controller">See what Sysible makes</a>
+      <a class="btn ghost" href="#download"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 13h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Download an ISO</a>
     </div>
   </div>
 </div>
@@ -359,7 +358,148 @@
        reader's first question about a Debian derivative is "why not just install
        Debian", and nothing here answered it. Every number below is checkable:
        the package count is the sysible-server metapackage's Depends. -->
-  <section id="why" style="padding-bottom:8px">
+  <!-- ======================= SYSIBLE CONTROLLER ====================== -->
+  <section id="controller" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Management console</span>
+        <h2>Sysible Controller CE</h2>
+      </div>
+
+      <div class="panel">
+        <div class="p-head">
+          <svg class="icon" viewBox="-24 -26 48 52" aria-hidden="true"><use href="#mark-ctrl"/></svg>
+          <div>
+            <div class="p-title">Sysible Controller — Community Edition</div>
+            <p class="p-sub">Manage your Linux fleet: packages, services, storage, firewall and users
+              from one console.</p>
+          </div>
+          <span class="pill" id="ctrl-ver">Latest: <b>—</b></span>
+        </div>
+        <div class="p-body">
+          <div class="grid2">
+            <div>
+              <p class="subhead">On Sysible Workstation or Sysible Server</p>
+              <div class="code">
+                <button class="copy">Copy</button>
+                <pre><span class="cmt"># It’s baked in — just launch the installer:</span>
+install-sysible controller</pre>
+              </div>
+              <p class="p-sub" style="margin-top:12px">On Workstation you can also double-click <b>Install Sysible Software</b> on the desktop and tick <b>Controller</b>.</p>
+            </div>
+            <div>
+              <p class="subhead">Anywhere else</p>
+              <p class="p-sub" style="margin:0 0 12px">Download the latest Community Edition release for your platform:</p>
+              <div class="files" id="ctrl-files"></div>
+            </div>
+          </div>
+          <div class="muted-links" style="margin-top:18px">
+            <a href="/controller"><b>Full Sysible Controller overview →</b></a>
+            <a href="https://github.com/sysiblesoftware/sysible-controller" rel="noopener">Source &amp; docs on GitHub ↗</a>
+            <a href="https://github.com/sysiblesoftware/sysible-controller/releases" rel="noopener">All releases ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================ SYSIBLE LINUX ENGINEERING PLATFORM ============= -->
+  <section id="slep" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Infrastructure automation</span>
+        <h2>Sysible Linux Engineering Platform</h2>
+      </div>
+
+      <div class="panel">
+        <div class="p-head">
+          <svg class="icon" viewBox="-24 -26 48 52" aria-hidden="true"><use href="#mark-slep"/></svg>
+          <div>
+            <div class="p-title">Sysible Linux Engineering Platform — Community Edition</div>
+            <p class="p-sub">Author, orchestrate and run Ansible and Terraform from one console —
+              with a real in-browser IDE.</p>
+          </div>
+        </div>
+        <div class="p-body">
+          <div class="grid2">
+            <div>
+              <p class="subhead">On Sysible Workstation or Sysible Server</p>
+              <div class="code">
+                <button class="copy">Copy</button>
+                <pre class="wrap"><span class="cmt"># Baked in — launch the installer and tick SLEP:</span>
+install-sysible slep</pre>
+              </div>
+              <p class="p-sub" style="margin-top:12px">On Workstation you can also double-click <b>Install Sysible Software</b> on the desktop and tick <b>SLEP</b>.</p>
+            </div>
+            <div>
+              <p class="subhead">Anywhere else</p>
+              <div class="code">
+                <button class="copy">Copy</button>
+                <pre class="wrap">git clone https://github.com/sysiblesoftware/Sysible-Linux-Engineering-Platform slep
+cd slep
+docker compose -f deploy/docker-compose.yml up -d --build</pre>
+              </div>
+              <p class="p-sub" style="margin-top:12px">One container, SQLite by default — no Kubernetes, no mesh.</p>
+            </div>
+          </div>
+          <div class="muted-links" style="margin-top:18px">
+            <a href="/slep"><b>Full Sysible Linux Engineering Platform overview →</b></a>
+            <a href="https://github.com/sysiblesoftware/Sysible-Linux-Engineering-Platform" rel="noopener">Source &amp; docs on GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== SYSIBLE SLOP ========================= -->
+  <section id="slop" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">One front door</span>
+        <h2>Sysible Linux Operations Platform</h2>
+      </div>
+
+      <div class="panel">
+        <div class="p-head">
+          <svg class="icon" viewBox="-24 -26 48 52" aria-hidden="true"><use href="#mark-slop"/></svg>
+          <div>
+            <div class="p-title">Sysible Linux Operations Platform — Community Edition</div>
+            <p class="p-sub">One URL, one certificate and one sign-in in front of Controller, the
+              Engineering Platform, Connect, Flashback, Baseline and the Visualizer.</p>
+          </div>
+        </div>
+        <div class="p-body">
+          <div class="grid2">
+            <div>
+              <p class="subhead">On Sysible Workstation or Sysible Server</p>
+              <div class="code">
+                <button class="copy">Copy</button>
+                <pre class="wrap"><span class="cmt"># Baked in — launch the installer and tick SLOP:</span>
+install-sysible slop</pre>
+              </div>
+              <p class="p-sub" style="margin-top:12px">On Workstation you can also double-click <b>Install Sysible Software</b> on the desktop and tick <b>SLOP</b>.</p>
+            </div>
+            <div>
+              <p class="subhead">Anywhere else</p>
+              <div class="code">
+                <button class="copy">Copy</button>
+                <pre class="wrap">git clone https://github.com/sysiblesoftware/Sysible-Linux-Operations-Platform
+cd Sysible-Linux-Operations-Platform
+sudo ./install.sh</pre>
+              </div>
+              <p class="p-sub" style="margin-top:12px">No domain, no DNS — the portal comes up on this host&#39;s IP.</p>
+              <p class="p-sub" style="margin-top:12px"><b>First sign-in:</b> <span class="mono">admin</span> / <span class="mono">sysible</span> — SLOP’s shipped default, and it is public. Change it at <span class="mono">/account</span> the first time you sign in. On a host reachable from outside, set <span class="mono">SLOP_ADMIN_PASSWORD=random</span> before the first run instead: a password is generated into a <span class="mono">0600</span> file and never written to the log. <a href="/slop-manual.html">Operations Platform manual →</a></p>
+            </div>
+          </div>
+          <div class="muted-links" style="margin-top:18px">
+            <a href="/slop"><b>Full Sysible Linux Operations Platform overview →</b></a>
+            <a href="https://github.com/sysiblesoftware/Sysible-Linux-Operations-Platform" rel="noopener">Source &amp; docs on GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<section id="why" style="padding-bottom:8px">
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">Why not just install Debian</span>
@@ -528,148 +668,7 @@
     </div>
   </section>
 
-  <!-- ======================= SYSIBLE CONTROLLER ====================== -->
-  <section id="controller" style="padding-top:8px">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="kicker">Management console</span>
-        <h2>Sysible Controller CE</h2>
-      </div>
-
-      <div class="panel">
-        <div class="p-head">
-          <svg class="icon" viewBox="-24 -26 48 52" aria-hidden="true"><use href="#mark-ctrl"/></svg>
-          <div>
-            <div class="p-title">Sysible Controller — Community Edition</div>
-            <p class="p-sub">Manage your Linux fleet: packages, services, storage, firewall and users
-              from one console.</p>
-          </div>
-          <span class="pill" id="ctrl-ver">Latest: <b>—</b></span>
-        </div>
-        <div class="p-body">
-          <div class="grid2">
-            <div>
-              <p class="subhead">On Sysible Workstation or Sysible Server</p>
-              <div class="code">
-                <button class="copy">Copy</button>
-                <pre><span class="cmt"># It’s baked in — just launch the installer:</span>
-install-sysible controller</pre>
-              </div>
-              <p class="p-sub" style="margin-top:12px">On Workstation you can also double-click <b>Install Sysible Software</b> on the desktop and tick <b>Controller</b>.</p>
-            </div>
-            <div>
-              <p class="subhead">Anywhere else</p>
-              <p class="p-sub" style="margin:0 0 12px">Download the latest Community Edition release for your platform:</p>
-              <div class="files" id="ctrl-files"></div>
-            </div>
-          </div>
-          <div class="muted-links" style="margin-top:18px">
-            <a href="/controller"><b>Full Sysible Controller overview →</b></a>
-            <a href="https://github.com/sysiblesoftware/sysible-controller" rel="noopener">Source &amp; docs on GitHub ↗</a>
-            <a href="https://github.com/sysiblesoftware/sysible-controller/releases" rel="noopener">All releases ↗</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================ SYSIBLE LINUX ENGINEERING PLATFORM ============= -->
-  <section id="slep" style="padding-top:8px">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="kicker">Infrastructure automation</span>
-        <h2>Sysible Linux Engineering Platform</h2>
-      </div>
-
-      <div class="panel">
-        <div class="p-head">
-          <svg class="icon" viewBox="-24 -26 48 52" aria-hidden="true"><use href="#mark-slep"/></svg>
-          <div>
-            <div class="p-title">Sysible Linux Engineering Platform — Community Edition</div>
-            <p class="p-sub">Author, orchestrate and run Ansible and Terraform from one console —
-              with a real in-browser IDE.</p>
-          </div>
-        </div>
-        <div class="p-body">
-          <div class="grid2">
-            <div>
-              <p class="subhead">On Sysible Workstation or Sysible Server</p>
-              <div class="code">
-                <button class="copy">Copy</button>
-                <pre class="wrap"><span class="cmt"># Baked in — launch the installer and tick SLEP:</span>
-install-sysible slep</pre>
-              </div>
-              <p class="p-sub" style="margin-top:12px">On Workstation you can also double-click <b>Install Sysible Software</b> on the desktop and tick <b>SLEP</b>.</p>
-            </div>
-            <div>
-              <p class="subhead">Anywhere else</p>
-              <div class="code">
-                <button class="copy">Copy</button>
-                <pre class="wrap">git clone https://github.com/sysiblesoftware/Sysible-Linux-Engineering-Platform slep
-cd slep
-docker compose -f deploy/docker-compose.yml up -d --build</pre>
-              </div>
-              <p class="p-sub" style="margin-top:12px">One container, SQLite by default — no Kubernetes, no mesh.</p>
-            </div>
-          </div>
-          <div class="muted-links" style="margin-top:18px">
-            <a href="/slep"><b>Full Sysible Linux Engineering Platform overview →</b></a>
-            <a href="https://github.com/sysiblesoftware/Sysible-Linux-Engineering-Platform" rel="noopener">Source &amp; docs on GitHub ↗</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================== SYSIBLE SLOP ========================= -->
-  <section id="slop" style="padding-top:8px">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="kicker">One front door</span>
-        <h2>Sysible Linux Operations Platform</h2>
-      </div>
-
-      <div class="panel">
-        <div class="p-head">
-          <svg class="icon" viewBox="-24 -26 48 52" aria-hidden="true"><use href="#mark-slop"/></svg>
-          <div>
-            <div class="p-title">Sysible Linux Operations Platform — Community Edition</div>
-            <p class="p-sub">One URL, one certificate and one sign-in in front of Controller, the
-              Engineering Platform, Connect, Flashback, Baseline and the Visualizer.</p>
-          </div>
-        </div>
-        <div class="p-body">
-          <div class="grid2">
-            <div>
-              <p class="subhead">On Sysible Workstation or Sysible Server</p>
-              <div class="code">
-                <button class="copy">Copy</button>
-                <pre class="wrap"><span class="cmt"># Baked in — launch the installer and tick SLOP:</span>
-install-sysible slop</pre>
-              </div>
-              <p class="p-sub" style="margin-top:12px">On Workstation you can also double-click <b>Install Sysible Software</b> on the desktop and tick <b>SLOP</b>.</p>
-            </div>
-            <div>
-              <p class="subhead">Anywhere else</p>
-              <div class="code">
-                <button class="copy">Copy</button>
-                <pre class="wrap">git clone https://github.com/sysiblesoftware/Sysible-Linux-Operations-Platform
-cd Sysible-Linux-Operations-Platform
-sudo ./install.sh</pre>
-              </div>
-              <p class="p-sub" style="margin-top:12px">No domain, no DNS — the portal comes up on this host&#39;s IP.</p>
-              <p class="p-sub" style="margin-top:12px"><b>First sign-in:</b> <span class="mono">admin</span> / <span class="mono">sysible</span> — SLOP’s shipped default, and it is public. Change it at <span class="mono">/account</span> the first time you sign in. On a host reachable from outside, set <span class="mono">SLOP_ADMIN_PASSWORD=random</span> before the first run instead: a password is generated into a <span class="mono">0600</span> file and never written to the log. <a href="/slop-manual.html">Operations Platform manual →</a></p>
-            </div>
-          </div>
-          <div class="muted-links" style="margin-top:18px">
-            <a href="/slop"><b>Full Sysible Linux Operations Platform overview →</b></a>
-            <a href="https://github.com/sysiblesoftware/Sysible-Linux-Operations-Platform" rel="noopener">Source &amp; docs on GitHub ↗</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
+  </main>
 
 <footer>
   <div class="wrap">
