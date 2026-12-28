@@ -36,7 +36,19 @@ jobs:
             -H "Authorization: Bearer $GH_TOKEN" \
             https://api.github.com/repos/sysiblesoftware/Sysible-Workstation/releases/latest \
             -o /tmp/release.json
-          python3 tools/build_release_json.py < /tmp/release.json > release-linux.json.new
+          # --require-arches makes the builder REFUSE a release that is not a
+          # complete, downloadable set -- a missing part, an asset whose upload
+          # never finished, a missing checksum manifest, or only one of the two
+          # architectures. It exits non-zero and writes nothing, and `set -e`
+          # stops the step before the mv below, so release-linux.json keeps
+          # pointing at the last release that was complete.
+          #
+          # This is the only point in the chain where that can be stopped.
+          # deploy.yml has no `needs:` on CI and fires on this workflow's
+          # `workflow_run` completion whatever its conclusion, so a bad
+          # release-linux.json would reach Cloudflare however red the tests go.
+          python3 tools/build_release_json.py --require-arches amd64,arm64 \
+            < /tmp/release.json > release-linux.json.new
 
           # Sanity-check before overwriting: must have a tag and at least one arch.
           python3 - <<'PY'
